@@ -14,3 +14,19 @@ In addition, a significant challenge in the study of AMPs is the accurate predic
 In general, the study of peptide and protein folding is an intrinsically very complex problem whose practical solution is beyond the reach of classical algorithms even in very simplified models such as the one that considers amino acids as simple spheres with different hydrophobic-polar character [5, 6]. In this scenario, quantum computers emerge as a promising tool despite the current state of intermediate noise level technology (NISQ). Recent work has attempted to solve this problem for relatively short amino acid sequences [7, 8] in homogeneous media.
 
 In relation to our study, the complexity is further increased because the structure and functionality of AMPs are strongly influenced by the inhomogeneous and anisotropic environment in which they exhibit their activity, specifically, the membrane-water interface. This particularity highlights the need to intensify efforts in the development of quantum computing techniques, which may lead to significant discoveries in the study and development of new antimicrobial peptides, thus expanding the frontiers of our scientific understanding and therapeutic potential.
+
+
+## Objectives.
+
+### General Objective:
+
+To develop and optimise quantum computational methods to efficiently and accurately address the folding of amino acid sequences (peptides) at a polar/apolar interface, emulating a realistic model of the water/membrane interface, which is fundamental to understanding the structure and function of Antimicrobial Peptides (AMPs) in specific biological contexts. contexts.
+
+
+### Specific Objectives
+
+1. **Development of Quantum Computational Tools:** To design computational tools to be run on quantum architectures that are able to simulate peptide folding at polar/apolar interfaces, serving as a useful resource for industry.
+
+2. **Expansion of knowledge on AMPs:** To expand the existing knowledge base on antimicrobial peptides (AMPs), especially with regard to their behaviour at polar/apolar interfaces, thus providing useful information for future research and applications.
+
+3. **Dissemination and Promotion of Quantum Computing:** To use the results obtained to promote the understanding and adoption of quantum computing in the industrial sector related to the study of molecular interactions and their applications, mainly the design of drugs and new materials.
