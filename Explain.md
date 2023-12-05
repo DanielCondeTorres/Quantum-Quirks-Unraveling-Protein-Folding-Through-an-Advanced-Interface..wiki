@@ -12,42 +12,33 @@ The interaction between the amino acids and each of the phases will be approxima
 
 
 
-```{=latex}
 
-            \begin{table}[H]
-\begin{center}
-\begin{tabular}{ c  c  c  c  }
-%\hline
-\textbf{3-letter code} & \textbf{1-letter code} & \textbf{Hydrophob.} & \textbf{Behaviour} \\ \hline\hline
-ASP& D  & -0.77 &  Neg. charged\\
-GLU & E  &  -0.64 & Neg. charged\\
-LYS & K & -0.99 & Pos. charged\\ 
-ARG & R & -1.01 & Pos. charged \\ 
-HIS & H &  0.13 & Pos. charged \\ 
-GLY & G & 0.00 & Nonpolar\\ 
-ALA & A & 0.31 & Nonpolar\\ 
-VAL & V & 1.22 & Nonpolar \\ 
-LEU & L & 1.70 & Nonpolar\\ 
-ILE & I & 1.80 & Nonpolar\\ 
-PRO & P & 0.72 & Nonpolar\\ 
-MET & M & 1.23 &  Nonpolar\\ 
-PHE & F & 1.79 & Aromatic\\ 
-TRP & W & 2.25 & Aromatic\\ 
-TYR & Y & 0.96 &  Aromatic (polar)\\ 
-THR & T & -0.04 & Polar \\ 
-SER & S & 0.26 & Polar \\ 
-CYS & C & 1.54 & Polar \\ 
-ASN & N & -0.60 & Polar\\ 
-GLN & Q & -0.22 & Polar\\ 
+| 3-letter code | 1-letter code | Hydrophob.    |  Behaviour    |
+| ------------- | ------------- | ------------- | ------------- |
+| ASP           |      D        |   -0.77       |  Neg. charged |
+| GLU           |      E        |   -0.64       |  Neg. charged |
+| LYS           | K             | -0.99         | Pos. charged  | 
+| ARG           | R             | -1.01         | Pos. charged | 
+| HIS           |  H            |  0.13         | Pos. charged | 
+| GLY           |   G           | 0.00          | Nonpolar      | 
+| ALA           |  A            | 0.31          | Nonpolar      | 
+| VAL           |  V            | 1.22          | Nonpolar      | 
+| LEU            | L             | 1.70          | Nonpolar      | 
+| ILE            | I             | 1.80          | Nonpolar      | 
+| PRO            |  P          |  0.72           | Nonpolar     | 
+| MET | M | 1.23 |  Nonpolar | 
+| PHE | F | 1.79 | Aromatic | 
+| TRP | W | 2.25 | Aromatic |
+| TYR | Y | 0.96 |  Aromatic (polar) | 
+| THR | T | -0.04 | Polar | 
+| SER | S | 0.26 | Polar  | 
+| CYS | C | 1.54 | Polar  | 
+| ASN | N | -0.60 | Polar | 
+| GLN | Q | -0.22 | Polar | 
 
-\hline
-\end{tabular}
-\caption{Amino acid scale: Hydrophobicity scale.}
-\label{tab:amino_acid_scale}
-\end{center}
-\end{table}     
+   
 
-```
+
 
 
 
