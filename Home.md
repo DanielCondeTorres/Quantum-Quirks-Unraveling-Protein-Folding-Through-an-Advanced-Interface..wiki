@@ -1,6 +1,6 @@
 ## Description of the scientific challenge.
 
-Antimicrobial peptides (AMPs) are critical components of the innate immune system that are present in all living organisms [1]. These peptides have been primarily associated with a defensive role against exogenous infections caused by bacteria, viruses and fungi, and are considered powerful and versatile endogenous antibiotics, capable of resisting bacterial adaptation for millions of years. However, recent research advances have pointed to the link between AMPs and a broader spectrum of diseases, such as cancer and various human inflammatory and autoimmune diseases, including ageing [2, 3].
+Antimicrobial peptides (AMPs) are critical components of the innate immune system that are present in all living organisms [1](https://link.springer.com/article/10.1007/s10989-021-10325-6). These peptides have been primarily associated with a defensive role against exogenous infections caused by bacteria, viruses and fungi, and are considered powerful and versatile endogenous antibiotics, capable of resisting bacterial adaptation for millions of years. However, recent research advances have pointed to the link between AMPs and a broader spectrum of diseases, such as cancer and various human inflammatory and autoimmune diseases, including ageing [2, 3].
 
 ![WhatsApp Image 2022-11-04 at 10 37 37](https://user-images.githubusercontent.com/117435891/199941999-b060842a-9131-4d8c-b3f5-2d8bd43151fc.jpeg)
 Figure 1: Frame of one of the simulations showing the interaction of an ETP with one of the membrane models.
