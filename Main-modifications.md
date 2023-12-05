@@ -57,6 +57,8 @@ The energy associated with this interface is calculated using the following stra
 
 The Chebyshev polynomial approximation to the sign function gives us an almost linear transition in a zone of approximately 4 Ångströms (Å) between the two phases, specifically in the interval [-2,2]. Beyond this point, the value remains almost constant. We chose this approach because of the impracticality of directly applying a step function or a discontinuous sign function to the operators that determine the displacement of each amino acid with respect to the interface plane, prior to the measurement of the qubit state. On the other hand, an abrupt transition would be unrealistic, considering that interfaces in aqueous solutions have a considerable roughness, which has been estimated to be between 3 and 5 Å by neutron reflectometry measurements. This value is slightly larger than the diameter of a water molecule. Therefore, our approach to the interface is not only realistic, but also computationally efficient.
 
+![sign_function(1)](https://github.com/DanielCondeTorres/Quantum-Quirks-Unraveling-Protein-Folding-Through-an-Advanced-Interface./assets/117435891/f001a9ed-385e-44e6-8f1a-67e22b46cb5a)
+Figure 1: Chebyshev polynomial approximation of degree 7 to the sign function.
 
 ## Definition of the axis perpendicular to the interface and the hydrophobicity gradient between the two phases:
 
