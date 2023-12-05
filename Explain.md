@@ -11,7 +11,44 @@ As in the work we will use as a reference [7, 8], we have approached the peptide
 The interaction between the amino acids and each of the phases will be approximated by a contribution to the Hamiltonian proportional to the degree of hydrophobicity of the different amino acids. There are different alternatives for these parameters, but in this work we opt for the proposal of Fauchere and Pliska [11], which we have already used in previous works with good results [13]. Thus, the first important modification in the code is the definition of a dictionary with the parameters of table 1, as well as the modification of the total Hamiltonian, which contains both the interaction between the spheres representing the amino acids and the interaction of these with the medium and the conformational restrictions due to considerations of the tetrahedral model, chirality and particle superposition. To this Hamiltonian we add an interaction term with the medium proportional to its degree of hydrophobicity and other terms that we will describe in the following sections.
 
 
-TABLA 1
+
+```{=latex}
+
+            \begin{table}[H]
+\begin{center}
+\begin{tabular}{ c  c  c  c  }
+%\hline
+\textbf{3-letter code} & \textbf{1-letter code} & \textbf{Hydrophob.} & \textbf{Behaviour} \\ \hline\hline
+ASP& D  & -0.77 &  Neg. charged\\
+GLU & E  &  -0.64 & Neg. charged\\
+LYS & K & -0.99 & Pos. charged\\ 
+ARG & R & -1.01 & Pos. charged \\ 
+HIS & H &  0.13 & Pos. charged \\ 
+GLY & G & 0.00 & Nonpolar\\ 
+ALA & A & 0.31 & Nonpolar\\ 
+VAL & V & 1.22 & Nonpolar \\ 
+LEU & L & 1.70 & Nonpolar\\ 
+ILE & I & 1.80 & Nonpolar\\ 
+PRO & P & 0.72 & Nonpolar\\ 
+MET & M & 1.23 &  Nonpolar\\ 
+PHE & F & 1.79 & Aromatic\\ 
+TRP & W & 2.25 & Aromatic\\ 
+TYR & Y & 0.96 &  Aromatic (polar)\\ 
+THR & T & -0.04 & Polar \\ 
+SER & S & 0.26 & Polar \\ 
+CYS & C & 1.54 & Polar \\ 
+ASN & N & -0.60 & Polar\\ 
+GLN & Q & -0.22 & Polar\\ 
+
+\hline
+\end{tabular}
+\caption{Amino acid scale: Hydrophobicity scale.}
+\label{tab:amino_acid_scale}
+\end{center}
+\end{table}     
+
+```
+
 
 
 ## Definition of the displacement vector along a specific axis:
@@ -25,7 +62,7 @@ To facilitate a more accurate simulation of the interaction between two media of
 The energy associated with this interface is calculated using the following strategy: we multiply the phase-specific interaction (according to the parameters given in table 1) by a seventh-degree polynomial approximation (Chebyshev approximation) of the sign function (eq. 1), which reasonably describes the sign function in the interval [-9,9] and is directly applicable to the operators in which the Hamiltonian is expressed (see figure 1). The sign of the displacement identifies each of the phases and by multiplying this sign by the degree of hydrophobicity, we obtain positive or negative energy values depending on which side of the interface plane we are on. of the interface plane.
 
 
- ... equation ...  $f(x) = 0.48175 x − 0.0182 x3 + (2.95· 10^{−4})x5 − (1.56 · 10^{-6}) x7$
+   $f(x) = 0.48175 x − 0.0182 x^{3} + (2.95· 10^{−4})x^{5} − (1.56 · 10^{-6}) x^{7}$
 
 The Chebyshev polynomial approximation to the sign function gives us an almost linear transition in a zone of approximately 4 Ångströms (Å) between the two phases, specifically in the interval [-2,2]. Beyond this point, the value remains almost constant. We chose this approach because of the impracticality of directly applying a step function or a discontinuous sign function to the operators that determine the displacement of each amino acid with respect to the interface plane, prior to the measurement of the qubit state. On the other hand, an abrupt transition would be unrealistic, considering that interfaces in aqueous solutions have a considerable roughness, which has been estimated to be between 3 and 5 Å by neutron reflectometry measurements. This value is slightly larger than the diameter of a water molecule. Therefore, our approach to the interface is not only realistic, but also computationally efficient.
 
