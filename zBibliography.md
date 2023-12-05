@@ -1,1 +1,3 @@
-dasdasd
+[1] [Sehrish Nayab, Muhammad Aamir Aslam, Sajjad ur Rahman, Zia ud Din Sindhu, Sanaullah Sajid, Nishat Zafar, Maida Razaq, Rabia Kanwar, Amanullah. A Review of Antimicrobial Peptides: Its Function, Mode of Action and Therapeutic Potential. International Journal of Peptide Research and Therapeutics, 28(1):46, 2022. DOI: 10.1007/s10989-021-10325-6](https://link.springer.com/article/10.1007/s10989-021-10325-6)
+
+[2] [Ameneh Jafari, Amirhesam Babajani, Ramin Sarrami Forooshani, Mohsen Yazdani, Mostafa Rezaei-Tavirani. Clinical Applications and Anticancer Effects of Antimicrobial Peptides: From Bench to Bedside. Frontiers in Oncology, 12, 2022. DOI: 10.3389/fonc.2022.819563](https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2022.819563/full)
