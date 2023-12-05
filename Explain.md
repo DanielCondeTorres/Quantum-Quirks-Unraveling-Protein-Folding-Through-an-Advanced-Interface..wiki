@@ -18,7 +18,11 @@ TABLA 1
 
 To assess how the two different phases affect peptide folding, we need to establish the specific location of each amino acid with respect to the plane that separates them. To this end, we have adapted the code to generate a set of relative displacements, using as a reference the position of the first amino acid, which is kept constant. This adjustment gives us the flexibility to modify both the initial position of the reference amino acid and the orientation of the second amino acid with respect to the plane between the two phases in each simulation, thus facilitating a detailed exploration of how these variations influence the three-dimensional structure of the peptide. With this strategy, we can discern which phase each amino acid is in based on the sign of its in-plane displacement, allowing for a more accurate and efficient representation of its behaviour in different interfacial contexts. interfacial contexts.
 
+## Definition of the interface separation plane:
 
+To facilitate a more accurate simulation of the interaction between two media of different polarity without significantly increasing the computational demand, especially without requiring more qubits in the formulation of the Hamiltonian, we have established a finite interface.
+
+The energy associated with this interface is calculated using the following strategy: we multiply the phase-specific interaction (according to the parameters given in table 1) by a seventh-degree polynomial approximation (Chebyshev approximation) of the sign function (eq. 1), which reasonably describes the sign function in the interval [-9,9] and is directly applicable to the operators in which the Hamiltonian is expressed (see figure 1). The sign of the displacement identifies each of the phases and by multiplying this sign by the degree of hydrophobicity, we obtain positive or negative energy values depending on which side of the interface plane we are on. of the interface plane.
 
 ## Definition of the axis perpendicular to the interface and the hydrophobicity gradient between the two phases:
 
