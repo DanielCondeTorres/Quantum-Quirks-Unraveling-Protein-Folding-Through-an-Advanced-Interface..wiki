@@ -1,66 +1,25 @@
-In SuPepMem you can find different trajectory analyses such as:
-- Number of contacts
-- Peptide Analyses
-- Lipid Analyses
-- Density maps
-- Lipid-Peptide Analyses
-# Number of contacts
-Number of contacts between each residue of the peptide backbone and the different lipid types, averaged over the last microsecond and using a cut-off of 0.6 nm
-![](https://www.supepmem.com/storage/Martini_v2.2/DRAMP00008/CANCER/1p/Analysis/number_of_contacts.png)
 
-# Peptide Analyses
+# Methodology:
 
-## Peptide lateral displacement
-Peptide lateral displacement along the trajectory, for different time windows
-
-## Peptide rotational displacement 
-Angle rotated by the peptide along the trajectory, for different time windows
-
-## Peptide Displacement Fingerprint (PepDF)
-Lateral displacement vs Rotational Displacement along the trajectory, for different time windows
-![](https://www.supepmem.com/storage/Martini_v2.2/DRAMP00008/CANCER/1p/Analysis/PepDF_5.png)
-
-## Tilt angle
-Peptide tilt angle evolution, defined as the angle between the peptide helical axis and the bilayer normal
-![](https://www.supepmem.com/storage/Martini_v2.2/DRAMP00008/CANCER/1p/Analysis/tilt.png)
-
-## Hydrophobic dipolar moment
-![](https://www.supepmem.com/storage/Martini_v2.2/DRAMP00008/CANCER/1p/Analysis/hydrophobic_dipolar_moment.png)
-
-## Electrostatic dipolar moment
-![](https://www.supepmem.com/storage/Martini_v2.2/DRAMP00008/CANCER/1p/Analysis/electrostatic_dipolar_moment.png)
-
-## Roll
-![](https://www.supepmem.com/storage/Martini_v2.2/DRAMP00008/CANCER/1p/Analysis/roll.png)
+As in the work we will use as a reference [7, 8], we have approached the peptide folding problem at interfaces through a classical Hamiltonian approximation combined with a quantum variational algorithm. In our approach, amino acid chains are modelled as a polymer of N monomers in a tetrahedral lattice. We use a coarse-grained model to represent the amino acids through spheres interacting with each other through a Miyazawa Jernigan (MJ) potential [9, 10]. The main difference between our work and other recently published work addressing the folding of amino acid chains by quantum computation [7, 8] is that we have introduced an interface model in our calculations, considering the impact of the difference in polarity of the two media on the final structure of the molecule. For this we start from the code recently made public by IBM [12], which we will modify to suit our objectives. to suit our objectives.
 
 
-# Lipid Analyses
+# Main modifications made to the IBM code:
 
-## Area per lipid
-Average area per lipid, per leaflet, along the trajectory
-![](https://www.supepmem.com/storage/Martini_v2.2/DRAMP00008/CANCER/1p/Analysis/area_per_lipid.png)
+## Defining the degree of hydrophobicity of natural amino acids:
 
-
-# Density maps
-2D-density maps along xy and zy axis, normalized and calculated for each lipid type, along the last microsecond. In this case, the trajectory was centered on the peptide
-![](https://www.supepmem.com/storage/Martini_v2.2/DRAMP00008/CANCER/1p/Analysis/DOPC.png)
+The interaction between the amino acids and each of the phases will be approximated by a contribution to the Hamiltonian proportional to the degree of hydrophobicity of the different amino acids. There are different alternatives for these parameters, but in this work we opt for the proposal of Fauchere and Pliska [11], which we have already used in previous works with good results [13]. Thus, the first important modification in the code is the definition of a dictionary with the parameters of table 1, as well as the modification of the total Hamiltonian, which contains both the interaction between the spheres representing the amino acids and the interaction of these with the medium and the conformational restrictions due to considerations of the tetrahedral model, chirality and particle superposition. To this Hamiltonian we add an interaction term with the medium proportional to its degree of hydrophobicity and other terms that we will describe in the following sections.
 
 
-# Lipid-Peptide Analyses
+TABLA 1
 
 
-## Z-Position
-Z-coordinate, averaged for the different parts of the system: peptide, membrane, first and last backbone (BB) residue and upper or lower lipid headgroups (HG)
-![](https://www.supepmem.com/storage/Martini_v2.2/DRAMP00008/CANCER/1p/Analysis/center_of_geometry.png)
+## Definition of the displacement vector along a specific axis:
 
-## Minimum distance
-Minimum distance (nm) between the peptide backbone and the water or lipids (headgroups and tailgroups)
-![](https://www.supepmem.com/storage/Martini_v2.2/DRAMP00008/CANCER/1p/Analysis/mindist.png)
+To assess how the two different phases affect peptide folding, we need to establish the specific location of each amino acid with respect to the plane that separates them. To this end, we have adapted the code to generate a set of relative displacements, using as a reference the position of the first amino acid, which is kept constant. This adjustment gives us the flexibility to modify both the initial position of the reference amino acid and the orientation of the second amino acid with respect to the plane between the two phases in each simulation, thus facilitating a detailed exploration of how these variations influence the three-dimensional structure of the peptide. With this strategy, we can discern which phase each amino acid is in based on the sign of its in-plane displacement, allowing for a more accurate and efficient representation of its behaviour in different interfacial contexts. interfacial contexts.
 
-## Number of contacts
-Number of contacts between the peptide backbone and the water or the lipids separated by lipid headgroups (HG) or lipid tails, using a cut-off of 0.6 nm
-![](https://www.supepmem.com/storage/Martini_v2.2/DRAMP00008/CANCER/1p/Analysis/contacts.png)
 
-## Lateral density
-Lateral density for the components of the system, i.e. headgroups, tailgroups and the peptide
-![](https://www.supepmem.com/storage/Martini_v2.2/DRAMP00008/CANCER/1p/Analysis/density.png)
+
+## Definition of the axis perpendicular to the interface and the hydrophobicity gradient between the two phases:
+
+To implement the adaptations proposed in the previous points effectively, two key elements need to be specified in the code: the hydrophobicity gradient and the axis representing the transition in amino acid affinity towards each medium. These elements not only characterise the divergence between the two environments under consideration, but also establish the orientation of the plane along which this change in properties materialises. We have incorporated these two dimensions into the code, making it more versatile and adjusting it to the objectives initially proposed for this project. These changes allow us, on the one hand, to simulate a homogeneous environment, observable when the hydrophobicity gradient is zero; and on the other hand, it facilitates the analysis of an interface where the media exhibit different degrees of similarity. The conscious choice of the transition axis is critical in this process, dictating the initial orientation of the first two amino acids with respect to the plane of the interface, which remain constant throughout each simulation.
